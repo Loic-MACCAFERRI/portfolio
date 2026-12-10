@@ -8,6 +8,43 @@
      --ink         #F2FAFB  texte
    ========================================================= */
 
+/* ---------- Police : Schibsted Grotesk, hébergée avec le site (licence dans fonts/OFL.txt) ---------- */
+@font-face {
+  font-family: "Schibsted Grotesk";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/schibsted-grotesk-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Schibsted Grotesk";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/schibsted-grotesk-latin-500-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Schibsted Grotesk";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/schibsted-grotesk-latin-600-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Schibsted Grotesk";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/schibsted-grotesk-latin-700-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Schibsted Grotesk";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("../fonts/schibsted-grotesk-latin-800-normal.woff2") format("woff2");
+}
+
 :root {
   --leman-deep: #0c3346;
   --leman: #1d6a86;
@@ -378,6 +415,7 @@ main, .topbar, .sidebar { text-shadow: 0 1px 2px rgba(2, 22, 32, 0.28); }
   border-radius: var(--r-panel);
 }
 .section-head { margin-bottom: 24px; max-width: 62ch; }
+.section-head h1,
 .section-head h2 {
   font-size: clamp(1.7rem, 3vw, 2.15rem);
   letter-spacing: -0.02em;
@@ -782,6 +820,23 @@ main, .topbar, .sidebar { text-shadow: 0 1px 2px rgba(2, 22, 32, 0.28); }
   .cefr-scale > span:last-child { display: none; }
   .cv-head { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .avatar { width: 84px; height: 84px; border-radius: 22px; }
+}
+
+/* En dessous de 400 px : le menu principal passe à la verticale */
+@media (max-width: 399px) {
+  .topbar {
+    height: auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 10px;
+    border-radius: var(--r-side);
+  }
+  .brand { justify-content: center; padding: 2px 0 4px; }
+  .brand-name { display: inline; }
+  .pages ul { flex-direction: column; gap: 4px; }
+  .pages a { padding: 10px 14px; text-align: center; }
+  .pages a[aria-current="page"]::after { left: 14px; top: 50%; bottom: auto; margin: -2px 0 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
