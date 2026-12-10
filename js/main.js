@@ -202,6 +202,46 @@
     });
   }
 
+  /* ---------- Menu téléphone ---------- */
+  var menuBtn = document.querySelector(".menu-toggle");
+  var menu = document.getElementById("menu-pages");
+  if (menuBtn && menu) {
+    var closeBtn = menu.querySelector(".menu-close");
+    var backdrop = document.createElement("div");
+    backdrop.className = "menu-backdrop";
+    document.body.appendChild(backdrop);
+    var phone = window.matchMedia("(max-width: 640px)");
+
+    var openMenu = function () {
+      menu.classList.add("is-open");
+      backdrop.classList.add("is-open");
+      document.documentElement.classList.add("menu-open");
+      menuBtn.setAttribute("aria-expanded", "true");
+      var first = menu.querySelector("a");
+      if (first) first.focus();
+    };
+    var closeMenu = function (giveFocusBack) {
+      if (!menu.classList.contains("is-open")) return;
+      menu.classList.remove("is-open");
+      backdrop.classList.remove("is-open");
+      document.documentElement.classList.remove("menu-open");
+      menuBtn.setAttribute("aria-expanded", "false");
+      if (giveFocusBack) menuBtn.focus();
+    };
+
+    menuBtn.addEventListener("click", openMenu);
+    if (closeBtn) closeBtn.addEventListener("click", function () { closeMenu(true); });
+    backdrop.addEventListener("click", function () { closeMenu(true); });
+    menu.querySelectorAll("a").forEach(function (a) {
+      a.addEventListener("click", function () { closeMenu(false); });
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeMenu(true);
+    });
+    // en repassant sur un grand écran, le menu redevient la barre normale
+    (phone.addEventListener ? phone.addEventListener("change", function () { closeMenu(false); }) : phone.addListener(function () { closeMenu(false); }));
+  }
+
   /* ---------- CV : télécharger en PDF via l'impression ---------- */
   var printBtn = document.querySelector("[data-print]");
   if (printBtn) printBtn.addEventListener("click", function () { window.print(); });

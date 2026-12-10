@@ -779,6 +779,102 @@ main, .topbar, .sidebar { text-shadow: 0 1px 2px rgba(2, 22, 32, 0.28); }
 .interests { display: flex; flex-wrap: wrap; gap: 10px; }
 .interests .chip { font-size: 0.97rem; padding: 9px 16px; color: var(--ink); }
 
+/* ---------- Menu téléphone ----------
+   Une icône en haut à gauche ouvre un panneau par-dessus la page,
+   avec les pages à la verticale. */
+.menu-toggle,
+.menu-head,
+.menu-backdrop { display: none; }
+
+@media (max-width: 640px) {
+  .js .topbar { justify-content: flex-start; gap: 12px; }
+  .js .brand-name { display: inline; }
+  .js .menu-toggle {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    font: inherit;
+  }
+
+  /* le panneau s'ouvre depuis l'icône, par-dessus l'en-tête et la page */
+  .js .pages {
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 10px 10px 12px;
+    border-radius: var(--r-side);
+    background:
+      linear-gradient(155deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04) 45%, rgba(255, 255, 255, 0.08)),
+      linear-gradient(180deg, #145a73, #0c3346);
+    -webkit-backdrop-filter: blur(14px) saturate(170%);
+    backdrop-filter: blur(14px) saturate(170%);
+    box-shadow: var(--glass-shadow), 0 30px 60px -20px rgba(1, 18, 28, 0.8);
+    transform-origin: 22px 22px;
+    transform: scale(0.92);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease, transform 0.28s cubic-bezier(0.3, 1.3, 0.5, 1), visibility 0s linear 0.28s;
+  }
+  .js .pages.is-open {
+    transform: none;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.2s ease, transform 0.28s cubic-bezier(0.3, 1.3, 0.5, 1), visibility 0s;
+  }
+  .js .menu-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2px 2px 8px 12px;
+    color: var(--ink-3);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .menu-close {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    color: var(--ink);
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    cursor: pointer;
+  }
+  .js .pages ul { flex-direction: column; gap: 4px; }
+  .js .pages a {
+    padding: 14px 16px 14px 30px;
+    font-size: 1.12rem;
+    border-radius: 16px;
+  }
+  .js .pages a[aria-current="page"]::after { left: 14px; top: 50%; bottom: auto; margin: -2px 0 0; }
+
+  /* voile sur la page pendant que le menu est ouvert */
+  .js .menu-backdrop {
+    display: block;
+    position: fixed;
+    z-index: 95;
+    inset: 0;
+    background: rgba(2, 18, 28, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease, visibility 0s linear 0.2s;
+  }
+  .js .menu-backdrop.is-open { opacity: 1; visibility: visible; transition: opacity 0.2s ease, visibility 0s; }
+  .menu-open .topbar-wrap { z-index: 100; }
+  .menu-open body { overflow: hidden; }
+}
+
 /* ---------- Bouton retour en haut ---------- */
 /* posé dans la marge droite, à côté du contenu ; collé au bord sur les écrans étroits */
 .to-top {
@@ -875,9 +971,9 @@ main, .topbar, .sidebar { text-shadow: 0 1px 2px rgba(2, 22, 32, 0.28); }
   .avatar { width: 84px; height: 84px; border-radius: 22px; }
 }
 
-/* En dessous de 400 px : le menu principal passe à la verticale */
+/* Sans JavaScript, en dessous de 400 px : le menu principal passe à la verticale */
 @media (max-width: 399px) {
-  .topbar {
+  html:not(.js) .topbar {
     height: auto;
     flex-direction: column;
     align-items: stretch;
@@ -885,17 +981,18 @@ main, .topbar, .sidebar { text-shadow: 0 1px 2px rgba(2, 22, 32, 0.28); }
     padding: 10px;
     border-radius: var(--r-side);
   }
-  .brand { justify-content: center; padding: 2px 0 4px; }
-  .brand-name { display: inline; }
-  .pages ul { flex-direction: column; gap: 4px; }
-  .pages a { padding: 10px 14px; text-align: center; }
-  .pages a[aria-current="page"]::after { left: 14px; top: 50%; bottom: auto; margin: -2px 0 0; }
+  html:not(.js) .brand { justify-content: center; padding: 2px 0 4px; }
+  html:not(.js) .brand-name { display: inline; }
+  html:not(.js) .pages ul { flex-direction: column; gap: 4px; }
+  html:not(.js) .pages a { padding: 10px 14px; text-align: center; }
+  html:not(.js) .pages a[aria-current="page"]::after { left: 14px; top: 50%; bottom: auto; margin: -2px 0 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .lake .blob { animation: none; }
   .toc-indicator { transition: none; }
+  .js .pages, .js .pages.is-open, .js .menu-backdrop { transition: none; transform: none; }
   .to-top, .to-top.is-visible { transition: opacity 0.2s, visibility 0s; transform: none; }
 }
 
