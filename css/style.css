@@ -542,7 +542,6 @@ main, .topbar, .sidebar { text-shadow: 0 1px 2px rgba(2, 22, 32, 0.28); }
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 .card-visual svg { width: 62%; height: auto; }
-.v-levers { background: radial-gradient(90% 120% at 20% 0%, rgba(255, 184, 107, 0.45), transparent 60%), linear-gradient(160deg, #24465a, #102c3b); }
 .v-rewind { background: #1d2433; } /* même fond que l'image fournie */
 .v-jarvis { background: radial-gradient(45% 70% at 50% 50%, rgba(40, 190, 230, 0.18), transparent 70%), #020a0d; }
 /* image fournie : centrée, bords fondus dans le fond sombre */
@@ -558,7 +557,22 @@ main, .topbar, .sidebar { text-shadow: 0 1px 2px rgba(2, 22, 32, 0.28); }
   -webkit-mask-image: radial-gradient(closest-side, #000 82%, transparent 100%);
   mask-image: radial-gradient(closest-side, #000 82%, transparent 100%);
 }
-.v-quiz { background: radial-gradient(90% 120% at 10% 100%, rgba(166, 220, 224, 0.45), transparent 60%), linear-gradient(160deg, #1f4c5c, #0e2b38); }
+
+/* carte pleine largeur : image à gauche, texte à droite */
+.cards-wide { grid-template-columns: minmax(0, 1fr); }
+.card-wide {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.card-wide .card-visual {
+  aspect-ratio: auto;
+  min-height: 320px;
+  border-bottom: 0;
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+}
+.card-wide .card-body { padding: 32px 34px; gap: 14px; }
+.card-wide .card-body h3 { font-size: 1.6rem; }
+.card-wide .card-body p { font-size: 1.04rem; }
 
 .card-status {
   position: absolute;
@@ -801,6 +815,9 @@ main, .topbar, .sidebar { text-shadow: 0 1px 2px rgba(2, 22, 32, 0.28); }
   }
   .section, .card, .category { scroll-margin-top: 76px; }
   .about-grid, .cards { grid-template-columns: minmax(0, 1fr); }
+  .card-wide { grid-template-columns: minmax(0, 1fr); }
+  .card-wide .card-visual { min-height: 0; aspect-ratio: 16 / 9; border-right: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
+  .card-wide .card-body { padding: 22px 24px; }
 }
 
 @media (max-width: 640px) {
