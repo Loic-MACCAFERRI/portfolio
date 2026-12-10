@@ -415,6 +415,7 @@ main, .topbar, .sidebar { text-shadow: 0 1px 2px rgba(2, 22, 32, 0.28); }
   border-radius: var(--r-panel);
 }
 .section-head { margin-bottom: 24px; max-width: 62ch; }
+.section-head:last-child { margin-bottom: 0; }
 .section-head h1,
 .section-head h2 {
   font-size: clamp(1.7rem, 3vw, 2.15rem);
@@ -617,14 +618,7 @@ main, .topbar, .sidebar { text-shadow: 0 1px 2px rgba(2, 22, 32, 0.28); }
   margin: 0 4px 16px;
 }
 .category-head h2 { font-size: 1.6rem; letter-spacing: -0.02em; }
-.category-head span { color: var(--ink-3); font-size: 0.95rem; }
 
-.summary {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 22px;
-}
 
 /* ---------- Contact ---------- */
 .contact-list {
