@@ -698,6 +698,46 @@ main, .topbar, .sidebar { text-shadow: 0 1px 2px rgba(2, 22, 32, 0.28); }
 .entry ul li { position: relative; padding-left: 16px; margin-bottom: 4px; }
 .entry ul li::before { content: ""; position: absolute; left: 0; top: 0.7em; width: 6px; height: 1px; background: var(--ink-3); }
 
+/* Expérience : une seule entrée, présentée comme une tuile */
+.xp {
+  padding: 24px 26px;
+  border-radius: var(--r-card);
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+.xp-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.xp-head h3 { font-size: 1.25rem; margin-bottom: 4px; }
+.xp-head .entry-place { margin: 0; }
+.xp-date {
+  flex: none;
+  padding: 5px 14px;
+  border-radius: var(--r-pill);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ink);
+  background: rgba(255, 184, 107, 0.16);
+  box-shadow: inset 0 0 0 1px rgba(255, 184, 107, 0.45);
+}
+.xp-list { display: grid; gap: 8px; color: var(--ink-2); }
+.xp-list li { position: relative; padding-left: 22px; }
+.xp-list li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.62em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--couchant);
+  box-shadow: 0 0 0 3px rgba(255, 184, 107, 0.18);
+}
+
 .skill-groups {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -826,6 +866,8 @@ main, .topbar, .sidebar { text-shadow: 0 1px 2px rgba(2, 22, 32, 0.28); }
   .domains, .skill-groups { grid-template-columns: minmax(0, 1fr); }
   .contact-item { flex-direction: column; gap: 2px; }
   .entry { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .xp { padding: 20px; }
+  .xp-head { flex-direction: column; gap: 10px; }
   .lang, .cefr-scale { grid-template-columns: 6em minmax(0, 1fr); }
   .lang-level { grid-column: 2; text-align: left; margin-top: -10px; }
   .cefr-scale > span:last-child { display: none; }
@@ -867,7 +909,8 @@ main, .topbar, .sidebar { text-shadow: 0 1px 2px rgba(2, 22, 32, 0.28); }
   .section { margin-bottom: 10pt; break-inside: avoid; }
   .prose, .entry p, .entry ul, .cv-role, .section-head p, .lang-level, .entry-date, .skill-group h3 { color: #3c5560; }
   .entry-place { color: #1d6a86; }
-  .chip, .tags li, .skill-group { background: none; box-shadow: inset 0 0 0 1px #c9d6db; color: #102a36; }
+  .chip, .tags li, .skill-group, .xp, .xp-date { background: none; box-shadow: inset 0 0 0 1px #c9d6db; color: #102a36; }
+  .xp-list { color: #3c5560; }
   .cefr span { background: #e3ebee; }
   .cefr span.on { background: #1d6a86; box-shadow: none; }
   .avatar { box-shadow: none; }
